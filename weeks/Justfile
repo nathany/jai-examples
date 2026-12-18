@@ -1,0 +1,2 @@
+run:
+    jai -x64 -quiet weeks.jai && ./weeks
