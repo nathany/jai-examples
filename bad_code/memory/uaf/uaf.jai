@@ -12,5 +12,5 @@ main :: () {
   // buf[100] = 42;
   free(buf);
 
-  // buf[0] = 7; // oops
+  buf[0] = 7; // oops
 }
