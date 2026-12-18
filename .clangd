@@ -1,0 +1,16 @@
+CompileFlags:
+  Add:
+    - -std=c23
+    - -Wall
+    - -Wextra
+    - -Wpedantic
+
+Diagnostics:
+  ClangTidy:
+    Add:
+      - bugprone-*
+      - portability-*
+      - cert-*
+    Remove:
+      - bugprone-easily-swappable-parameters
+      - cert-err33-c
