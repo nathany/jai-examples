@@ -25,6 +25,10 @@ Time_Zone_Info :: struct {
 get_local_timezone :: () -> Time_Zone_Info, success: bool {
   tz: TIME_DYNAMIC_ZONE_INFORMATION;
   result := GetDynamicTimeZoneInformation(*tz);
+  if result == .INVALID {
+    // TODO: windows.GetLastError
+    return Time_Zone_Info.{}, false;
+  }
 
   name: string;
   offset: int;
@@ -40,11 +44,6 @@ get_local_timezone :: () -> Time_Zone_Info, success: bool {
     name = windows_utf8.wide_to_utf8(*tz.DaylightName[0]);
     offset = tz.Bias + tz.DaylightBias;
     dst = true;
-  case .INVALID;
-    // TODO: windows.GetLastError
-    return Time_Zone_Info.{}, false;
-  case;
-    return Time_Zone_Info.{}, false;
   }
 
   // UTC = local time + bias
