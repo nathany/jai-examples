@@ -1,0 +1,6 @@
+[windows]
+set shell := ["nu", "-c"]
+
+run:
+    jai -x64 -quiet timezone.jai
+    ./timezone
