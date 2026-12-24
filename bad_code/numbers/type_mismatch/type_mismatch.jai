@@ -1,17 +1,12 @@
 #import "Basic";
 
-// there is no built-in uint alias
-uint :: u64;
-
 main :: () {
-  a: uint = 0;
-  b: int = -1;
-  // c: u64 = cast(u64) b;
+  u: u64 = 0;
+  s: s64 = -1;
+  // check: u64 = cast(u64) s;
   // Error: Number signedness mismatch.
-  // if (a > b) {
-  if (b < 0 || a > cast,no_check(uint) b) {
-    print("a > b\n");
-  } else {
-    print("b > a\n");
+  // if (u > s) {
+  if (s < 0 || u > cast,no_check(u64) s) {
+    print("u > s\n");
   }
 }
